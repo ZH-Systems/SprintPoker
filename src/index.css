@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Ocean Blue & Teal Theme */
+    --background: 210 30% 8%;           /* Deep ocean background */
+    --foreground: 210 10% 98%;          /* Light text */
+    --card: 210 24% 12%;                /* Card background */
+    --card-foreground: 210 10% 98%;     /* Card text */
+    --popover: 210 24% 12%;             /* Popover background */
+    --popover-foreground: 210 10% 98%;  /* Popover text */
+    --primary: 188 95% 52%;             /* Vibrant teal */
+    --primary-foreground: 210 30% 8%;   /* Dark text on primary */
+    --secondary: 210 25% 16%;           /* Secondary blue */
+    --secondary-foreground: 210 10% 98%; /* Text on secondary */
+    --muted: 210 20% 14%;               /* Muted background */
+    --muted-foreground: 210 10% 65%;    /* Muted text */
+    --accent: 185 100% 60%;             /* Bright cyan accent */
+    --accent-foreground: 210 30% 8%;    /* Dark text on accent */
+    --destructive: 348 75% 60%;         /* Red for destructive actions */
+    --destructive-foreground: 210 10% 98%; /* Text on destructive */
+    --border: 210 20% 20%;              /* Border color */
+    --input: 210 20% 16%;               /* Input background */
+    --ring: 188 95% 52%;                /* Focus ring (teal) */
+    --radius: 0.75rem;                  /* Border radius */
+    
+    /* Sidebar colors */
+    --sidebar-background: 210 25% 10%;
+    --sidebar-foreground: 210 10% 90%;
+    --sidebar-primary: 188 95% 52%;
+    --sidebar-primary-foreground: 210 30% 8%;
+    --sidebar-accent: 210 20% 16%;
+    --sidebar-accent-foreground: 210 10% 90%;
+    --sidebar-border: 210 20% 18%;
+    --sidebar-ring: 188 95% 52%;
+    
+    /* Custom Ocean Gradients */
+    --gradient-ocean: linear-gradient(135deg, hsl(200, 90%, 25%), hsl(190, 100%, 35%));
+    --gradient-deep: linear-gradient(180deg, hsl(210, 30%, 8%), hsl(210, 40%, 12%));
+    --gradient-teal: linear-gradient(135deg, hsl(185, 100%, 45%), hsl(188, 95%, 65%));
+    
+    /* Ocean Shadows */
+    --shadow-ocean: 0 10px 30px -5px hsla(188, 95%, 20%, 0.3);
+    --shadow-deep: 0 25px 50px -12px hsla(210, 30%, 4%, 0.6);
+    --shadow-glow: 0 0 40px hsla(188, 95%, 52%, 0.15);
+  }
+
+  .dark {
+    /* Ocean Dark Mode (Enhanced) */
+    --background: 210 35% 6%;           /* Deeper ocean */
+    --foreground: 210 10% 98%;          /* Bright text */
+    --card: 210 30% 10%;                /* Darker cards */
+    --card-foreground: 210 10% 98%;     /* Card text */
+    --popover: 210 30% 10%;             /* Popover background */
+    --popover-foreground: 210 10% 98%;  /* Popover text */
+    --primary: 188 100% 55%;            /* Brighter teal */
+    --primary-foreground: 210 35% 6%;   /* Dark text on primary */
+    --secondary: 210 30% 18%;           /* Lighter secondary */
+    --secondary-foreground: 210 10% 98%; /* Text on secondary */
+    --muted: 210 25% 12%;               /* Darker muted */
+    --muted-foreground: 210 10% 70%;    /* Brighter muted text */
+    --accent: 185 100% 65%;             /* Brighter cyan */
+    --accent-foreground: 210 35% 6%;    /* Dark text on accent */
+    --destructive: 348 80% 65%;         /* Brighter red */
+    --destructive-foreground: 210 10% 98%; /* Text on destructive */
+    --border: 210 25% 22%;              /* Lighter border */
+    --input: 210 25% 14%;               /* Input background */
+    --ring: 188 100% 55%;               /* Bright focus ring */
+    
+    /* Sidebar dark colors */
+    --sidebar-background: 210 30% 8%;
+    --sidebar-foreground: 210 10% 95%;
+    --sidebar-primary: 188 100% 55%;
+    --sidebar-primary-foreground: 210 35% 6%;
+    --sidebar-accent: 210 25% 15%;
+    --sidebar-accent-foreground: 210 10% 95%;
+    --sidebar-border: 210 25% 20%;
+    --sidebar-ring: 188 100% 55%;
+    
+    /* Enhanced Ocean Gradients for Dark Mode */
+    --gradient-ocean: linear-gradient(135deg, hsl(200, 95%, 30%), hsl(190, 100%, 40%));
+    --gradient-deep: linear-gradient(180deg, hsl(210, 35%, 6%), hsl(210, 45%, 10%));
+    --gradient-teal: linear-gradient(135deg, hsl(185, 100%, 50%), hsl(188, 100%, 70%));
+    
+    /* Enhanced Ocean Shadows for Dark Mode */
+    --shadow-ocean: 0 10px 30px -5px hsla(188, 100%, 15%, 0.4);
+    --shadow-deep: 0 25px 50px -12px hsla(210, 35%, 2%, 0.8);
+    --shadow-glow: 0 0 40px hsla(188, 100%, 55%, 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background: var(--gradient-deep);
+    background-attachment: fixed;
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  /* Hourglass flip animation */
+  @keyframes hourglass-flip {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(180deg); }
+  }
+  
+  .animate-hourglass {
+    animation: hourglass-flip 2s ease-in-out infinite;
+  }
+}
